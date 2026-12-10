@@ -195,14 +195,21 @@ function moveActivityInTrip(trip, activityId, targetDayId, targetPosition) {
 
   const targetActivities = groupedActivities[targetDayId]
 
-  const requestedPosition = Number.isInteger(targetPosition)
-    ? targetPosition
-    : targetActivities.length
+    let requestedPosition = Number.isInteger(targetPosition)
+        ? targetPosition
+        : targetActivities.length
 
-  const newPosition = Math.max(
-    0,
-    Math.min(requestedPosition, targetActivities.length)
-  )
+    if (
+        sourceDayId === targetDayId &&
+        activity.position < requestedPosition
+    ) {
+        requestedPosition -= 1
+    }
+
+    const newPosition = Math.max(
+        0,
+        Math.min(requestedPosition, targetActivities.length)
+    )
 
   targetActivities.splice(newPosition, 0, {
     ...activity,

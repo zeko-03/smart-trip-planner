@@ -6,7 +6,6 @@ import App from './App.jsx'
 import { TripProvider } from './context/TripProvider.jsx'
 
 import './index.css'
-import './App.css'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
